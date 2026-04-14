@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playbook Sports — Demo</title>
+
+  <link rel="stylesheet" href="../src/color-primitive.css" />
+  <link rel="stylesheet" href="../src/color-semantic-light.css" />
+  <link rel="stylesheet" href="../src/color-semantic-dark.css" />
+  <link rel="stylesheet" href="../src/color-semantic-dynamic.css" />
+  <link rel="stylesheet" href="../src/mode-bridge.css" />
+  <link rel="stylesheet" href="../src/border.css" />
+  <link rel="stylesheet" href="../src/typography-primitive.css" />
+  <link rel="stylesheet" href="../src/typography-web.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--surface-primary);
+      color: var(--text-primary);
+      font-family: "TT Norms Pro", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; width: 100%; object-fit: cover; }
+
+    /* ── Layout ─────────────────────────────────────────────────────────── */
+
+    .page-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Nav ────────────────────────────────────────────────────────────── */
+
+    .nav {
+      background: var(--surface-primary);
+      position: sticky; top: 0; z-index: 10;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .nav.scrolled {
+      box-shadow: var(--elevation-navigation);
+    }
+
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-logo { color: var(--text-primary); }
+
+    .nav-links { display: flex; gap: 4px; list-style: none; }
+
+    .nav-links a {
+      color: var(--text-unselected);
+      background: var(--utility-ui-background);
+      padding: 6px 12px;
+      border-radius: var(--border-radius-full);
+      transition: background 0.15s;
+    }
+
+    .nav-links a:hover  { background: var(--utility-ui-background-hover); }
+    .nav-links a.active { background: var(--utility-ui-element-active); color: var(--text-inverse); }
+
+    .nav-cta {
+      background: var(--btn-prime-bg);
+      color: var(--btn-prime-text);
+      padding: 8px 16px;
+      border-radius: var(--border-radius-full);
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .nav-cta:hover { background: var(--btn-prime-bg-hover); }
+
+    .nav-cta-secondary {
+      background: var(--btn-sec-bg);
+      color: var(--btn-sec-text);
+      border: 1px solid var(--btn-sec-border);
+      padding: 8px 16px;
+      border-radius: var(--border-radius-full);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    /* ── Hero ───────────────────────────────────────────────────────────── */
+
+    .hero {
+      position: relative;
+      height: 520px;
+      overflow: hidden;
+      border-radius: var(--border-radius-24);
+      margin: 24px 0;
+    }
+
+    .hero img { height: 100%; object-fit: cover; }
+
+    /* Hero overlay uses data-mode="dynamic" — tokens resolve via mode-bridge */
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: var(--surface-overlay-linear-full);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+    }
+
+    .hero-tag {
+      background: var(--surface-brand);
+      color: var(--text-status);
+      display: inline-flex;
+      padding: 3px 8px;
+      border-radius: var(--border-radius-8);
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .hero-overlay h1 { color: var(--text-primary); margin-bottom: 12px; }
+    .hero-overlay p  { color: var(--text-secondary); max-width: 600px; }
+
+    .hero-meta { display: flex; gap: 16px; margin-top: 16px; align-items: center; }
+    .hero-meta span { color: var(--text-tertiary); }
+
+    /* ── Section header ─────────────────────────────────────────────────── */
+
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 0 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-header a { color: var(--text-link-primary); }
+    .section-header a:hover { color: var(--text-link-primary-hover); }
+
+    /* ── Article grid ───────────────────────────────────────────────────── */
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+
+    .article-card {
+      background: var(--surface-primary);
+      border-radius: var(--border-radius-24);
+      overflow: hidden;
+      border: 1px solid var(--utility-border);
+    }
+
+    .article-card-img { height: 180px; background: var(--surface-tertiary); }
+
+    .article-card-body { padding: 16px; }
+
+    .article-card-tag {
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .article-card-title {
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .article-card-meta {
+      display: flex; gap: 12px;
+      color: var(--text-tertiary);
+      margin-top: 12px;
+    }
+
+    /* ── Scores bar ─────────────────────────────────────────────────────── */
+
+    .scores-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .score-live-group {
+      position: relative;
+      display: flex;
+      border: 1px solid var(--utility-border);
+      border-radius: var(--border-radius-12);
+      overflow: hidden;
+    }
+
+    .score-live-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .score-live-group .score-item {
+      position: relative;
+      z-index: 1;
+    }
+
+    .scores-list {
+      display: flex;
+      flex: 1;
+      background: var(--surface-primary);
+      border: 1px solid var(--utility-border);
+      border-radius: var(--border-radius-12);
+      overflow: hidden;
+    }
+
+    .score-item {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 24px 32px;
+      border-right: 1px solid var(--utility-border);
+      flex: 1;
+      gap: 12px;
+    }
+
+    .score-item:last-child { border-right: none; }
+
+    .score-teams { display: flex; align-items: center; gap: 12px; }
+
+    .score-number {
+      color: var(--text-primary);
+    }
+
+    .score-vs { color: var(--text-tertiary); }
+
+    .score-team-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .score-team-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .score-team-abbr {
+      color: var(--text-secondary);
+    }
+
+    .stat-club-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-club-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    /* ── Stats table ────────────────────────────────────────────────────── */
+
+    .stats-section { margin-bottom: 48px; }
+
+    .stats-table {
+      width: 100%;
+      background: var(--table-base-background);
+      border-radius: var(--border-radius-12);
+      overflow: hidden;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .stats-table th {
+      background: var(--table-header-row-background);
+      color: var(--table-header-text);
+      padding: 10px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--table-base-border-primary);
+    }
+
+    .stats-table th.num { text-align: right; }
+
+    .stats-table td {
+      padding: 12px 16px;
+      color: var(--table-body-text-primary);
+      border-bottom: 1px solid var(--table-base-border-secondary);
+      transition: background 0.15s;
+    }
+
+    .stats-table tr:last-child td { border-bottom: none; }
+
+    .stats-table tr:hover td {
+      background: var(--table-body-row-background-hover);
+      border-bottom-color: transparent;
+    }
+
+    .stats-table tr:has(+ tr:hover) td { border-bottom-color: transparent; }
+
+    .stats-table tr:hover td:first-child { border-radius: var(--border-radius-8) 0 0 var(--border-radius-8); }
+    .stats-table tr:hover td:last-child  { border-radius: 0 var(--border-radius-8) var(--border-radius-8) 0; }
+
+    .stats-table td.stat-num  { color: var(--table-body-text-secondary); text-align: right; font-variant-numeric: tabular-nums; }
+    .stats-table td.stat-pts  { color: var(--table-body-text-primary);   text-align: right; font-variant-numeric: tabular-nums; }
+    .stats-table td.stat-lead { color: var(--text-positive);             text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* ── Badges ─────────────────────────────────────────────────────────── */
+
+    .badge {
+      display: inline-flex; align-items: center;
+      align-self: flex-start;
+      padding: 2px 8px; border-radius: var(--border-radius-8);
+    }
+
+    .badge-live  { background: var(--utility-status-alert); color: var(--text-status); }
+    .badge-final { background: var(--surface-tertiary);    color: var(--text-tertiary); }
+    .badge-pre   { color: var(--text-tertiary); }
+
+    /* ── Footer ─────────────────────────────────────────────────────────── */
+
+    .footer {
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--text-tertiary);
+    }
+
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { color: var(--text-tertiary); }
+  </style>
+</head>
+
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="page-wrap">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo heading-150">Playbook</a>
+        <ul class="nav-links">
+          <li><a href="#" class="action-90 active">Home</a></li>
+          <li><a href="#" class="action-90">Soccer</a></li>
+          <li><a href="#" class="action-90">Basketball</a></li>
+          <li><a href="#" class="action-90">NFL</a></li>
+          <li><a href="#" class="action-90">Tennis</a></li>
+        </ul>
+        <div style="display:flex; gap:8px;">
+          <button class="nav-cta-secondary action-90">Sign up</button>
+          <button class="nav-cta action-90">Log in</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+
+    <!-- Hero — data-mode="dynamic" so text tokens resolve to white on dark overlay -->
+    <div class="hero">
+      <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=80" alt="Soccer match" />
+      <div class="hero-overlay" data-mode="dynamic">
+        <span class="badge badge-live detail-75-bold">● LIVE</span>
+        <h1 class="heading-175">Real Madrid Edges City in Extra Time Thriller</h1>
+        <p class="body-125">A stunning 94th-minute header from Vinicius Jr. sends the Bernabéu into raptures as Madrid claim top spot in Group C ahead of the second leg.</p>
+        <div class="hero-meta">
+          <span class="detail-75">By Marcus Reynolds</span>
+          <span class="detail-75">·</span>
+          <span class="detail-75">12 min ago</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Scores -->
+    <div class="section-header">
+      <h2 class="heading-150">Live Scores</h2>
+      <a href="#" class="action-90">All fixtures →</a>
+    </div>
+
+    <div class="scores-bar">
+
+      <!-- Live game -->
+      <div class="score-live-group">
+        <div class="score-live-overlay" id="liveOverlay"></div>
+        <div class="score-item" data-mode="dynamic">
+          <span class="badge badge-live detail-75-bold">● LIVE 74'</span>
+          <div class="score-teams">
+            <div class="score-team-label detail-90-bold" data-team="MNC">MCI</div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="score-number display-250">2</span>
+              <span class="score-vs detail-90-normal">–</span>
+              <span class="score-number display-250">3</span>
+            </div>
+            <div class="score-team-label detail-90-bold" data-team="RMA">RM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other matches -->
+      <div class="scores-list">
+
+        <div class="score-item">
+          <span class="badge badge-final detail-75-bold">FT</span>
+          <div class="score-teams">
+            <div class="score-team-label detail-90-bold" data-team="BAR">BAR</div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="score-number display-250">4</span>
+              <span class="score-vs detail-90-normal">–</span>
+              <span class="score-number display-250">1</span>
+            </div>
+            <div class="score-team-label detail-90-bold" data-team="ATM">ATM</div>
+          </div>
+        </div>
+
+        <div class="score-item">
+          <span class="badge badge-final detail-75-bold">FT</span>
+          <div class="score-teams">
+            <div class="score-team-label detail-90-bold" data-team="LIV">LIV</div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="score-number display-250">1</span>
+              <span class="score-vs detail-90-normal">–</span>
+              <span class="score-number display-250">1</span>
+            </div>
+            <div class="score-team-label detail-90-bold" data-team="ARS">ARS</div>
+          </div>
+        </div>
+
+        <div class="score-item">
+          <span class="badge badge-pre detail-75">20:45 KO</span>
+          <div class="score-teams">
+            <div class="score-team-label detail-90-bold" data-team="PSG">PSG</div>
+            <span class="score-vs detail-90-normal">–</span>
+            <div class="score-team-label detail-90-bold" data-team="JUV">JUV</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Headlines -->
+    <div class="section-header">
+      <h2 class="heading-150">More Headlines</h2>
+      <a href="#" class="action-90">All news →</a>
+    </div>
+
+    <div class="article-grid">
+
+      <div class="article-card">
+        <div class="article-card-img">
+          <img src="https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?w=600&q=70" alt="" style="height:180px;" />
+        </div>
+        <div class="article-card-body">
+          <div class="article-card-tag detail-75-bold">BASKETBALL</div>
+          <h3 class="article-card-title heading-125">LeBron Breaks Another Record in Overtime Win</h3>
+          <p class="body-100">The Lakers star surpassed Kareem's all-time points record in a tense double-overtime thriller against the Celtics.</p>
+          <div class="article-card-meta">
+            <span class="detail-75">J. Thompson</span>
+            <span class="detail-75">3h ago</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-card-img">
+          <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600&q=70" alt="" style="height:180px;" />
+        </div>
+        <div class="article-card-body">
+          <div class="article-card-tag detail-75-bold">CRICKET</div>
+          <h3 class="article-card-title heading-125">India Win Series With Dominant Final Day Batting</h3>
+          <p class="body-100">Kohli's unbeaten 142 anchored India's chase as they sealed the five-match series 3–1 at Edgbaston.</p>
+          <div class="article-card-meta">
+            <span class="detail-75">P. Singh</span>
+            <span class="detail-75">5h ago</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-card-img">
+          <img src="https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=600&q=70" alt="" style="height:180px;" />
+        </div>
+        <div class="article-card-body">
+          <div class="article-card-tag detail-75-bold">TENNIS</div>
+          <h3 class="article-card-title heading-125">Djokovic Advances to Wimbledon Semis After Scare</h3>
+          <p class="body-100">The world number one survived a five-set scare before closing out his quarter-final in four hours and twelve minutes.</p>
+          <div class="article-card-meta">
+            <span class="detail-75">C. Morris</span>
+            <span class="detail-75">7h ago</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Stats Table -->
+    <div class="stats-section">
+      <div class="section-header">
+        <h2 class="heading-150">Premier League Standings</h2>
+        <a href="#" class="action-90">Full table →</a>
+      </div>
+
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th class="table-75-bold-upper num">#</th>
+            <th class="table-75-bold-upper">Club</th>
+            <th class="table-75-bold-upper num">GP</th>
+            <th class="table-75-bold-upper num">W</th>
+            <th class="table-75-bold-upper num">D</th>
+            <th class="table-75-bold-upper num">L</th>
+            <th class="table-75-bold-upper num">GD</th>
+            <th class="table-75-bold-upper num">PTS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="table-90 stat-num">1</td>
+            <td class="table-90-bold stat-club" data-team="ARS">Arsenal</td>
+            <td class="table-90 stat-num">32</td>
+            <td class="table-90 stat-num">22</td>
+            <td class="table-90 stat-num">5</td>
+            <td class="table-90 stat-num">5</td>
+            <td class="table-90 stat-num">+38</td>
+            <td class="table-90-bold stat-lead">71</td>
+          </tr>
+          <tr>
+            <td class="table-90 stat-num">2</td>
+            <td class="table-90-bold stat-club" data-team="MNC">Man City</td>
+            <td class="table-90 stat-num">32</td>
+            <td class="table-90 stat-num">21</td>
+            <td class="table-90 stat-num">6</td>
+            <td class="table-90 stat-num">5</td>
+            <td class="table-90 stat-num">+44</td>
+            <td class="table-90-bold stat-pts">69</td>
+          </tr>
+          <tr>
+            <td class="table-90 stat-num">3</td>
+            <td class="table-90-bold stat-club" data-team="LIV">Liverpool</td>
+            <td class="table-90 stat-num">32</td>
+            <td class="table-90 stat-num">20</td>
+            <td class="table-90 stat-num">7</td>
+            <td class="table-90 stat-num">5</td>
+            <td class="table-90 stat-num">+35</td>
+            <td class="table-90-bold stat-pts">67</td>
+          </tr>
+          <tr>
+            <td class="table-90 stat-num">4</td>
+            <td class="table-90-bold stat-club" data-team="AVL">Aston Villa</td>
+            <td class="table-90 stat-num">32</td>
+            <td class="table-90 stat-num">18</td>
+            <td class="table-90 stat-num">4</td>
+            <td class="table-90 stat-num">10</td>
+            <td class="table-90 stat-num">+19</td>
+            <td class="table-90-bold stat-pts">58</td>
+          </tr>
+          <tr>
+            <td class="table-90 stat-num">5</td>
+            <td class="table-90-bold stat-club" data-team="TOT">Tottenham</td>
+            <td class="table-90 stat-num">32</td>
+            <td class="table-90 stat-num">16</td>
+            <td class="table-90 stat-num">5</td>
+            <td class="table-90 stat-num">11</td>
+            <td class="table-90 stat-num">+12</td>
+            <td class="table-90-bold stat-pts">53</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="page-wrap">
+      <div class="footer-inner">
+        <span class="detail-75">© 2026 Playbook Sports Media</span>
+        <nav class="footer-links">
+          <a href="#" class="detail-75">Privacy</a>
+          <a href="#" class="detail-75">Terms</a>
+          <a href="#" class="detail-75">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.querySelector('.nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 0);
+    });
+  </script>
+
+  <script>
+    const SCORE_LEAGUES = [
+      'soccer/eng.1',
+      'soccer/esp.1',
+      'soccer/fra.1',
+      'soccer/ita.1',
+    ];
+
+    async function buildTeamDataMap() {
+      const map = {};
+      await Promise.all(SCORE_LEAGUES.map(async league => {
+        try {
+          const res = await fetch(
+            `https://site.api.espn.com/apis/site/v2/sports/${league}/teams?limit=500`
+          );
+          const { sports } = await res.json();
+          const teams = sports[0].leagues[0].teams;
+          teams.forEach(({ team }) => {
+            if (team.abbreviation) {
+              map[team.abbreviation] = {
+                logo: team.logos?.[0]?.href ?? '',
+                color: team.color ? `#${team.color}` : null,
+                alternateColor: team.alternateColor ? `#${team.alternateColor}` : null,
+              };
+            }
+          });
+        } catch {}
+      }));
+      return map;
+    }
+
+    async function initScoreLogos() {
+      const teamMap = await buildTeamDataMap();
+
+      document.querySelectorAll('.score-team-label').forEach(el => {
+        const abbr = el.dataset.team;
+        const team = teamMap[abbr];
+        if (!team?.logo) return;
+
+        const img = document.createElement('img');
+        img.src = team.logo;
+        img.alt = abbr;
+        img.className = 'score-team-logo';
+
+        const label = document.createElement('span');
+        label.textContent = el.textContent.trim();
+        label.className = 'score-team-abbr detail-75-bold';
+
+        el.textContent = '';
+        el.appendChild(img);
+        el.appendChild(label);
+      });
+
+      document.querySelectorAll('.stat-club').forEach(el => {
+        const abbr = el.dataset.team;
+        const team = teamMap[abbr];
+        if (!team?.logo) return;
+
+        const img = document.createElement('img');
+        img.src = team.logo;
+        img.alt = abbr;
+        img.className = 'stat-club-logo';
+
+        const name = document.createElement('span');
+        name.textContent = el.textContent.trim();
+
+        el.textContent = '';
+        el.classList.add('stat-club-cell');
+        el.appendChild(img);
+        el.appendChild(name);
+      });
+
+      const UNUSABLE_COLORS = new Set(['#ffffff', '#000000']);
+
+      function pickColor(team) {
+        if (team?.color && !UNUSABLE_COLORS.has(team.color)) return team.color;
+        if (team?.alternateColor && !UNUSABLE_COLORS.has(team.alternateColor)) return team.alternateColor;
+        return null;
+      }
+
+      function hexToRgb(hex) {
+        hex = hex.replace('#', '');
+        if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+        return [
+          parseInt(hex.slice(0, 2), 16),
+          parseInt(hex.slice(2, 4), 16),
+          parseInt(hex.slice(4, 6), 16),
+        ];
+      }
+
+      function linearize(c) {
+        c /= 255;
+        return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      }
+
+      function relativeLuminance(r, g, b) {
+        return 0.2126 * linearize(r) + 0.7152 * linearize(g) + 0.0722 * linearize(b);
+      }
+
+      function hexLuminance(hex) {
+        return relativeLuminance(...hexToRgb(hex));
+      }
+
+      function contrastWithWhite(L) {
+        return 1.05 / (L + 0.05);
+      }
+
+      const liveTeamEls = document.querySelectorAll('.score-live-group .score-team-label');
+      if (liveTeamEls.length === 2) {
+        const colorLeft  = pickColor(teamMap[liveTeamEls[0].dataset.team]);
+        const colorRight = pickColor(teamMap[liveTeamEls[1].dataset.team]);
+        if (colorLeft && colorRight) {
+          document.querySelector('.score-live-group').style.background =
+            `linear-gradient(to right, ${colorLeft}, ${colorRight})`;
+
+          const leftFails  = contrastWithWhite(hexLuminance(colorLeft))  < 4.5;
+          const rightFails = contrastWithWhite(hexLuminance(colorRight)) < 4.5;
+
+          const overlay = document.getElementById('liveOverlay');
+          if (leftFails && rightFails) {
+            overlay.style.background = 'var(--surface-overlay-solid)';
+          } else if (leftFails) {
+            overlay.style.background = 'linear-gradient(to right, var(--surface-overlay-solid) 0%, transparent 100%)';
+          } else if (rightFails) {
+            overlay.style.background = 'linear-gradient(to left, var(--surface-overlay-solid) 0%, transparent 100%)';
+          }
+        }
+      }
+    }
+
+    initScoreLogos();
+  </script>
+
+</body>
+</html>

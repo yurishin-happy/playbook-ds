@@ -1,0 +1,321 @@
+.heading-500 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-500);
+  line-height: var(--line-height-compact-500);
+  letter-spacing: var(--letter-spacing-xxtight-500);
+}
+
+.heading-400 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-400);
+  line-height: var(--line-height-compact-400);
+  letter-spacing: var(--letter-spacing-xxtight-400);
+}
+
+.heading-300 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-compact-300);
+  letter-spacing: var(--letter-spacing-xxtight-300);
+}
+
+.heading-250 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-250);
+  line-height: var(--line-height-compact-250);
+  letter-spacing: var(--letter-spacing-xxtight-250);
+}
+
+.heading-200 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-compact-200);
+  letter-spacing: var(--letter-spacing-xxtight-200);
+}
+
+.heading-175 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-175);
+  line-height: var(--line-height-compact-175);
+  letter-spacing: var(--letter-spacing-xxtight-175);
+}
+
+.heading-150 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-150);
+  line-height: var(--line-height-standard-150);
+  letter-spacing: var(--letter-spacing-xtight-150);
+}
+
+.heading-125 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-125);
+  line-height: var(--line-height-standard-125);
+  letter-spacing: var(--letter-spacing-tight-125);
+}
+
+.heading-100 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-100);
+  line-height: var(--line-height-standard-100);
+  letter-spacing: var(--letter-spacing-tight-100);
+}
+
+.body-150 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-150);
+  line-height: var(--line-height-comfy-150);
+  letter-spacing: var(--letter-spacing-tight-150);
+}
+
+.body-150-reading {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-150);
+  line-height: var(--line-height-reading-150);
+  letter-spacing: var(--letter-spacing-tight-150);
+}
+
+.body-125 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-125);
+  line-height: var(--line-height-comfy-125);
+  letter-spacing: var(--letter-spacing-tight-125);
+}
+
+.body-125-reading {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-125);
+  line-height: var(--line-height-reading-125);
+  letter-spacing: var(--letter-spacing-tight-125);
+}
+
+.body-110 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-110);
+  line-height: var(--line-height-comfy-110);
+  letter-spacing: var(--letter-spacing-tight-110);
+}
+
+.body-110-reading {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-110);
+  line-height: var(--line-height-reading-110);
+  letter-spacing: var(--letter-spacing-tight-110);
+}
+
+.body-100 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-100);
+  line-height: var(--line-height-comfy-100);
+  letter-spacing: var(--letter-spacing-tight-100);
+}
+
+.body-100-reading {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-100);
+  line-height: var(--line-height-reading-100);
+  letter-spacing: var(--letter-spacing-tight-100);
+}
+
+.action-110 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-110);
+  line-height: var(--line-height-standard-110);
+  letter-spacing: var(--letter-spacing-tight-110);
+}
+
+.action-100 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-100);
+  line-height: var(--line-height-standard-100);
+  letter-spacing: var(--letter-spacing-tight-100);
+}
+
+.action-90 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-90);
+  line-height: var(--line-height-standard-90);
+  letter-spacing: var(--letter-spacing-none-90);
+}
+
+.action-75 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-75);
+  line-height: var(--line-height-standard-75);
+  letter-spacing: var(--letter-spacing-none-75);
+}
+
+.detail-125-bold {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-125);
+  line-height: var(--line-height-standard-125);
+  letter-spacing: var(--letter-spacing-tight-125);
+}
+
+.detail-110 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-110);
+  line-height: var(--line-height-standard-110);
+  letter-spacing: var(--letter-spacing-tight-110);
+}
+
+.detail-110-bold {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-110);
+  line-height: var(--line-height-standard-110);
+  letter-spacing: var(--letter-spacing-tight-110);
+}
+
+.detail-100 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-100);
+  line-height: var(--line-height-standard-100);
+  letter-spacing: var(--letter-spacing-tight-100);
+}
+
+.detail-100-bold {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-100);
+  line-height: var(--line-height-standard-100);
+  letter-spacing: var(--letter-spacing-tight-100);
+}
+
+.detail-90 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-90);
+  line-height: var(--line-height-standard-90);
+  letter-spacing: var(--letter-spacing-none-90);
+}
+
+.detail-90-normal {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-90);
+  line-height: var(--line-height-standard-90);
+  letter-spacing: var(--letter-spacing-none-90);
+}
+
+.detail-90-bold {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-90);
+  line-height: var(--line-height-standard-90);
+  letter-spacing: var(--letter-spacing-none-90);
+}
+
+.detail-75 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-75);
+  line-height: var(--line-height-standard-75);
+  letter-spacing: var(--letter-spacing-none-75);
+}
+
+.detail-75-bold {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-75);
+  line-height: var(--line-height-standard-75);
+  letter-spacing: var(--letter-spacing-none-75);
+}
+
+.detail-60 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-60);
+  line-height: var(--line-height-standard-60);
+  letter-spacing: var(--letter-spacing-none-60);
+}
+
+.detail-60-bold {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-60);
+  line-height: var(--line-height-standard-60);
+  letter-spacing: var(--letter-spacing-none-60);
+}
+
+.display-500 {
+  font-family: "Flama Cond";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-500);
+  line-height: var(--line-height-compact-500);
+  letter-spacing: var(--letter-spacing-none-500);
+}
+
+.display-250 {
+  font-family: "Flama Cond";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-250);
+  line-height: var(--line-height-compact-250);
+  letter-spacing: var(--letter-spacing-none-250);
+}
+
+.display-150 {
+  font-family: "Flama Cond";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-150);
+  line-height: var(--line-height-compact-150);
+  letter-spacing: var(--letter-spacing-none-150);
+}
+
+.table-90 {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-90);
+  line-height: var(--line-height-standard-90);
+  letter-spacing: var(--letter-spacing-none-90);
+}
+
+.table-90-upper {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-90);
+  line-height: var(--line-height-standard-90);
+  letter-spacing: var(--letter-spacing-none-90);
+  text-transform: uppercase;
+}
+
+.table-90-bold {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-90);
+  line-height: var(--line-height-standard-90);
+  letter-spacing: var(--letter-spacing-none-90);
+}
+
+.table-75-bold-upper {
+  font-family: "TT Norms Pro";
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-75);
+  line-height: var(--line-height-standard-75);
+  letter-spacing: var(--letter-spacing-none-75);
+  text-transform: uppercase;
+}

@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBS Sports — Home</title>
+
+  <link rel="stylesheet" href="../src/color-primitive.css" />
+  <link rel="stylesheet" href="../src/color-semantic-light.css" />
+  <link rel="stylesheet" href="../src/color-semantic-dark.css" />
+  <link rel="stylesheet" href="../src/color-semantic-dynamic.css" />
+  <link rel="stylesheet" href="../src/mode-bridge.css" />
+  <link rel="stylesheet" href="../src/border.css" />
+  <link rel="stylesheet" href="../src/typography-primitive.css" />
+  <link rel="stylesheet" href="../src/typography-web.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--surface-primary);
+      color: var(--text-primary);
+      font-family: "TT Norms Pro", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    ul, ol { list-style: none; }
+
+    .page-wrap { max-width: 1280px; margin: 0 auto; padding: 0 80px; }
+
+    /* ── Global Nav ─────────────────────────────────────────────────────── */
+
+    .global-nav { position: sticky; top: 0; z-index: 100; }
+
+    .nav-bar {
+      background: var(--surface-primary);
+      border-bottom: var(--border-width-hairline) solid var(--utility-border);
+    }
+
+    .nav-bar-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 80px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-left, .nav-right { display: flex; align-items: center; gap: 0; }
+
+    .nav-item {
+      padding: 6px 12px;
+      border-radius: var(--border-radius-full);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .nav-item:hover { background: var(--utility-ui-background-hover); }
+
+    .nav-logo { color: var(--text-primary); }
+
+    .nav-actions { display: flex; align-items: center; gap: 0; }
+
+    .trending-bar {
+      background: var(--surface-primary);
+      border-bottom: var(--border-width-hairline) solid var(--utility-border);
+      height: 26px; display: flex; align-items: center; justify-content: center; gap: 24px;
+    }
+
+    .trending-link { color: var(--text-secondary); cursor: pointer; }
+    .trending-link:hover { color: var(--text-primary); }
+
+    /* ── SAAG Scoreboard ───────────────────────────────────────────────── */
+
+    .saag-bar {
+      background: var(--surface-primary);
+      border-bottom: var(--border-width-hairline) solid var(--utility-border);
+      overflow-x: auto; scrollbar-width: none;
+    }
+
+    .saag-bar::-webkit-scrollbar { display: none; }
+
+    .saag-inner {
+      display: flex; align-items: center; gap: 0;
+      padding: 12px 80px; min-width: max-content;
+    }
+
+    .saag-league-pill {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--border-radius-full);
+      background: var(--surface-tertiary);
+      margin-right: 8px; white-space: nowrap;
+    }
+
+    .saag-league-pill img { width: 20px; height: 20px; border-radius: var(--border-radius-4); }
+
+    .saag-game {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 16px;
+      border-right: var(--border-width-hairline) solid var(--utility-border);
+      white-space: nowrap;
+    }
+
+    .saag-game:last-child { border-right: none; }
+
+    .saag-status { color: var(--text-secondary); min-width: 36px; text-align: center; }
+    .saag-status.live { color: var(--text-alert); }
+
+    .saag-team { display: flex; align-items: center; gap: 6px; }
+    .saag-team img { width: 20px; height: 20px; }
+    .saag-team-score { min-width: 20px; text-align: right; }
+    .saag-team-score.winner { font-weight: 700; }
+
+    .saag-teams { display: flex; flex-direction: column; gap: 2px; }
+
+    /* ── Featured Articles Section ─────────────────────────────────────── */
+
+    .featured-section {
+      display: flex; gap: 24px;
+      padding-top: 0;
+    }
+
+    .featured-main { flex: 1; min-width: 0; }
+
+    .hero-row {
+      display: flex; gap: 24px;
+      border-radius: var(--border-radius-24);
+      overflow: hidden;
+    }
+
+    .hero-text {
+      flex: 0 0 308px; display: flex; flex-direction: column; gap: 8px;
+      padding: 0;
+    }
+
+    .breaking-badge {
+      display: inline-flex; align-items: center;
+      background: var(--utility-status-alert);
+      color: var(--text-status);
+      padding: 8px;
+      border-radius: var(--border-radius-8);
+      text-transform: uppercase;
+      align-self: flex-start;
+      position: relative; overflow: hidden;
+    }
+
+    .hero-image {
+      flex: 1; min-width: 0;
+      border-radius: var(--border-radius-24);
+      overflow: hidden; height: 361px;
+    }
+
+    .hero-image img { width: 100%; height: 100%; object-fit: cover; }
+
+    .hero-league {
+      display: flex; align-items: center; gap: 4px;
+      padding: 2px 0;
+    }
+
+    .hero-league img { width: 16px; height: 16px; border-radius: var(--border-radius-full); }
+
+    .secondary-articles {
+      display: flex; gap: 24px;
+      margin-top: 24px;
+    }
+
+    .secondary-card {
+      flex: 1; display: flex; flex-direction: column; gap: 8px;
+    }
+
+    .secondary-card-thumb {
+      border-radius: var(--border-radius-24);
+      overflow: hidden; height: 172px; position: relative;
+    }
+
+    .secondary-card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .duration-flag {
+      position: absolute; bottom: 8px; left: 8px;
+      background: var(--surface-overlay-solid);
+      color: var(--text-status);
+      padding: 8px 12px;
+      border-radius: var(--border-radius-full);
+      display: flex; align-items: center; gap: 4px;
+    }
+
+    .secondary-card-league {
+      display: flex; align-items: center; gap: 4px;
+    }
+
+    .secondary-card-league img { width: 20px; height: 20px; border-radius: var(--border-radius-full); }
+
+    /* ── Headline Stack (sidebar) ──────────────────────────────────────── */
+
+    .headline-stack {
+      flex: 0 0 288px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+
+    .headline-item { display: flex; gap: 12px; align-items: flex-start; }
+
+    .headline-avatar {
+      flex-shrink: 0; width: 32px; height: 32px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+
+    .headline-avatar img { width: 24px; height: 24px; }
+
+    .headline-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+    .headline-live { color: var(--text-alert); }
+
+    .headline-updating {
+      display: flex; align-items: center; gap: 4px;
+    }
+
+    .pulse-dot {
+      width: 8px; height: 8px;
+      border-radius: var(--border-radius-full);
+      background: var(--utility-status-alert);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    /* ── Section Header ────────────────────────────────────────────────── */
+
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .section-arrows { display: flex; gap: 16px; }
+
+    .arrow-btn {
+      width: 40px; height: 40px;
+      border-radius: var(--border-radius-full);
+      border: var(--border-width-thin) solid var(--utility-border);
+      background: var(--surface-primary);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text-primary);
+      transition: background 0.15s;
+    }
+
+    .arrow-btn:hover { background: var(--utility-ui-background-hover); }
+
+    /* ── Live & Upcoming ───────────────────────────────────────────────── */
+
+    .live-cards { display: flex; gap: 16px; }
+
+    .game-card {
+      flex: 0 0 308px;
+      border: var(--border-width-thin) solid var(--utility-border);
+      border-radius: var(--border-radius-24);
+      overflow: hidden;
+      background: var(--surface-primary);
+    }
+
+    .game-card-thumb {
+      height: 162px; position: relative; overflow: hidden;
+    }
+
+    .game-card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .game-card-color-divider {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 6px;
+    }
+
+    .live-flag {
+      position: absolute; bottom: 12px; left: 8px;
+      background: var(--utility-status-alert);
+      color: var(--text-status);
+      padding: 8px 12px;
+      border-radius: var(--border-radius-16);
+    }
+
+    .game-card-scores {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px;
+    }
+
+    .game-card-scores img { width: 48px; height: 48px; }
+
+    .game-score { text-align: center; flex: 1; }
+
+    .game-detail { text-align: center; padding: 0 12px; }
+
+    .game-card-footer {
+      text-align: center;
+      padding: 0 12px 12px;
+    }
+
+    .game-matchup { color: var(--text-link-primary); }
+
+    /* ── Best Bets ─────────────────────────────────────────────────────── */
+
+    .bets-carousel {
+      display: flex; gap: 20px;
+      overflow-x: auto; scrollbar-width: none;
+      padding-bottom: 8px;
+    }
+
+    .bets-carousel::-webkit-scrollbar { display: none; }
+
+    .bet-card {
+      flex: 0 0 290px;
+      border: var(--border-width-thin) solid var(--utility-border);
+      border-radius: var(--border-radius-24);
+      overflow: hidden;
+      background: var(--surface-primary);
+      box-shadow: var(--elevation-raised);
+      display: flex; flex-direction: column;
+    }
+
+    .bet-card-header {
+      text-align: center;
+      padding: 12px 16px 0;
+      color: var(--text-secondary);
+    }
+
+    .bet-card-body {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 12px 16px; gap: 8px; flex: 1;
+    }
+
+    .bet-card-body img { width: 64px; height: 64px; }
+
+    .bet-card-line { text-align: center; }
+    .bet-odds { color: var(--text-secondary); }
+
+    .bet-rating-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px 8px; gap: 4px; width: 100%;
+    }
+
+    .stars { color: var(--utility-status-warning); letter-spacing: 2px; }
+
+    .projection-pill {
+      background: var(--surface-status-positive);
+      color: var(--text-positive);
+      padding: 6px 12px;
+      border-radius: var(--border-radius-8);
+    }
+
+    .bet-card-footer {
+      display: flex; gap: 8px;
+      padding: 0 16px 16px;
+    }
+
+    .bet-btn {
+      flex: 1;
+      padding: 10px 16px;
+      border-radius: var(--border-radius-full);
+      border: var(--border-width-thin) solid var(--button-prime-secondary-border);
+      background: var(--button-prime-secondary-background);
+      color: var(--button-prime-secondary-text);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .bet-btn:hover {
+      background: var(--button-prime-secondary-background-hover);
+      border-color: var(--button-prime-secondary-border-hover);
+    }
+
+    /* ── More Headlines Section ────────────────────────────────────────── */
+
+    .more-section {
+      display: flex; gap: 24px;
+    }
+
+    .article-cards { flex: 0 0 649px; display: flex; flex-direction: column; gap: 24px; }
+
+    .article-card {
+      display: flex; gap: 24px;
+      height: 172px;
+    }
+
+    .article-card-img {
+      flex: 0 0 306px; height: 172px;
+      border-radius: var(--border-radius-24);
+      overflow: hidden; position: relative;
+    }
+
+    .article-card-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .article-card-text {
+      flex: 1; display: flex; flex-direction: column; gap: 4px;
+      min-width: 0;
+    }
+
+    .article-card-meta {
+      display: flex; align-items: center; gap: 4px;
+      margin-top: auto;
+    }
+
+    .article-card-meta img { width: 16px; height: 16px; border-radius: var(--border-radius-full); }
+
+    .headlines-grid {
+      flex: 1;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .headlines-item {
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+
+    .headlines-item-thumb {
+      flex: 0 0 56px; height: 56px;
+      border-radius: var(--border-radius-12);
+      overflow: hidden;
+    }
+
+    .headlines-item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .headlines-item-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+    .headlines-item-meta {
+      display: flex; align-items: center; gap: 4px;
+    }
+
+    .headlines-item-meta img { width: 16px; height: 16px; border-radius: var(--border-radius-full); }
+
+    /* ── NBA Section ───────────────────────────────────────────────────── */
+
+    .nba-section {
+      display: flex; gap: 24px;
+    }
+
+    .nba-articles { flex: 0 0 649px; display: flex; flex-direction: column; gap: 24px; }
+
+    .nba-headlines {
+      flex: 0 0 291px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+
+    .nba-standings {
+      flex: 0 0 291px;
+      display: flex; flex-direction: column; gap: 40px;
+    }
+
+    .standings-block { display: flex; flex-direction: column; }
+
+    .standings-title {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 0;
+    }
+
+    .standings-title img { width: 28px; height: 28px; }
+
+    .standings-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .standings-table th {
+      text-align: left;
+      padding: 8px 4px;
+      border-bottom: var(--border-width-thin) solid var(--table-base-border-primary);
+      color: var(--table-header-text);
+      background: var(--table-header-row-background);
+    }
+
+    .standings-table th:not(:first-child) { text-align: center; }
+
+    .standings-table td {
+      padding: 10px 4px;
+      border-bottom: var(--border-width-hairline) solid var(--table-base-border-secondary);
+      color: var(--table-body-text-primary);
+    }
+
+    .standings-table td:not(:first-child) {
+      text-align: center;
+      color: var(--table-body-text-secondary);
+    }
+
+    .standings-table .team-cell {
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .standings-table .team-cell img { width: 20px; height: 20px; }
+
+    .standings-link {
+      text-align: center; padding: 16px 0;
+      color: var(--text-link-secondary);
+      cursor: pointer;
+    }
+
+    .standings-link:hover { color: var(--text-link-secondary-hover); }
+
+    /* ── Footer ────────────────────────────────────────────────────────── */
+
+    .site-footer {
+      border-top: var(--border-width-thin) solid var(--utility-border);
+      margin-top: 48px;
+    }
+
+    .footer-inner {
+      max-width: 1280px; margin: 0 auto; padding: 24px 80px 32px;
+      display: flex; flex-direction: column; gap: 32px;
+    }
+
+    .footer-logos {
+      display: flex; align-items: center; gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logos span { font-weight: 700; white-space: nowrap; }
+
+    .footer-links {
+      display: flex; gap: 24px;
+    }
+
+    .footer-col { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col-links { display: flex; flex-direction: column; gap: 8px; }
+
+    .footer-copyright {
+      display: flex; flex-direction: column; gap: 4px;
+    }
+
+    /* ── Utility ───────────────────────────────────────────────────────── */
+
+    .section { padding: 0 0 16px; }
+
+    .golf-avatar { background: var(--surface-tertiary); }
+
+    .placeholder-img {
+      width: 100%; height: 100%;
+      background: var(--surface-tertiary);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-tertiary);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     GLOBAL NAVIGATION
+     ═══════════════════════════════════════════════════════════════════════ -->
+
+<header class="global-nav">
+  <nav class="nav-bar">
+    <div class="nav-bar-inner">
+      <div class="nav-left">
+        <span class="nav-item action-90">NFL</span>
+        <span class="nav-item action-90">NBA</span>
+        <span class="nav-item action-90">Golf</span>
+        <span class="nav-item action-90">MLB</span>
+        <span class="nav-item action-90">WNBA</span>
+        <span class="nav-item action-90">Summer Racing</span>
+      </div>
+      <div class="nav-logo heading-125">CBS SPORTS</div>
+      <div class="nav-right">
+        <span class="nav-item action-90">Watch</span>
+        <span class="nav-item action-90">Fantasy</span>
+        <span class="nav-item action-90">Betting</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="trending-bar">
+    <span class="trending-link detail-75">Men's NCAA bracket</span>
+    <span class="trending-link detail-75">Men's TV channel</span>
+    <span class="trending-link detail-75">Women's NCAA bracket</span>
+    <span class="trending-link detail-75">Women's TV schedule</span>
+  </div>
+
+  <div class="saag-bar" id="saagBar">
+    <div class="saag-inner" id="saagScoreboard"></div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     FEATURED ARTICLES + HEADLINE STACK
+     ═══════════════════════════════════════════════════════════════════════ -->
+
+<section class="section">
+  <div class="page-wrap">
+    <div class="featured-section">
+      <div class="featured-main">
+        <div class="hero-row">
+          <div class="hero-text">
+            <span class="breaking-badge detail-90-bold">BREAKING NEWS</span>
+            <h2 class="heading-175">Sorting LeBron James landing spots into tiers, from no way to there's a chance</h2>
+            <p class="body-125" style="color: var(--text-secondary);">The Cavs, Warriors, Knicks and Mavericks find themselves at the top of this list</p>
+            <div class="hero-league">
+              <img src="" alt="" id="heroLeagueLogo" style="width: 16px; height: 16px; border-radius: var(--border-radius-full);">
+              <span class="detail-90" style="color: var(--text-secondary);" id="heroLeagueName">NBA</span>
+            </div>
+          </div>
+          <div class="hero-image">
+            <div class="placeholder-img" id="heroImg">
+              <span class="detail-90">Article Image</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="secondary-articles">
+          <div class="secondary-card">
+            <div class="secondary-card-thumb">
+              <div class="placeholder-img"><span class="detail-90">Article</span></div>
+              <div class="duration-flag">
+                <span class="detail-90-bold">▶ 1:33</span>
+              </div>
+            </div>
+            <h3 class="heading-100">NFL three-round mock draft: Big-name QBs on Day 2 as teams stock up</h3>
+            <div class="secondary-card-league">
+              <img src="" alt="" class="nfl-league-icon" style="width:20px;height:20px;">
+              <span class="detail-90" style="color: var(--text-secondary);">NFL</span>
+            </div>
+          </div>
+          <div class="secondary-card">
+            <div class="secondary-card-thumb">
+              <div class="placeholder-img"><span class="detail-90">Article</span></div>
+            </div>
+            <h3 class="heading-100">NBA Power Rankings: Serving notice before postseason</h3>
+            <div class="secondary-card-league">
+              <img src="" alt="" class="nba-league-icon" style="width:20px;height:20px;">
+              <span class="detail-90" style="color: var(--text-secondary);">NBA</span>
+            </div>
+          </div>
+          <div class="secondary-card">
+            <div class="secondary-card-thumb">
+              <div class="placeholder-img"><span class="detail-90">Article</span></div>
+            </div>
+            <h3 class="heading-100">Expert picks: Sweet 16 best bets, upsets to watch</h3>
+            <div class="secondary-card-league">
+              <img src="" alt="" class="nba-league-icon" style="width:20px;height:20px;">
+              <span class="detail-90" style="color: var(--text-secondary);">NBA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="headline-stack" id="headlineStack">
+        <div class="headline-item">
+          <div class="headline-avatar golf-avatar"><span class="detail-75-bold" style="color: var(--text-status);">⛳</span></div>
+          <div class="headline-content">
+            <p class="heading-100" style="color: var(--text-link-primary);">Live: Follow early first-round action at the Masters from Augusta National</p>
+          </div>
+        </div>
+        <div class="headline-item">
+          <div class="headline-avatar golf-avatar"><span class="detail-75-bold" style="color: var(--text-status);">⛳</span></div>
+          <div class="headline-content">
+            <p class="heading-100" style="color: var(--text-link-primary);">Watch: 'Amen Corner' provides continuous coverage of holes 11-13</p>
+            <span class="headline-live detail-90-bold">LIVE</span>
+          </div>
+        </div>
+        <div class="headline-item">
+          <div class="headline-avatar" id="nflAvatar" style="border-radius:10px;"></div>
+          <div class="headline-content">
+            <p class="heading-100" style="color: var(--text-link-primary);">Grades for top RB prospects, plus other winners, losers from on-field workouts</p>
+          </div>
+        </div>
+        <div class="headline-item">
+          <div class="headline-avatar" id="ncaaAvatar" style="border-radius:10px;"></div>
+          <div class="headline-content">
+            <p class="heading-100" style="color: var(--text-link-primary);">Kansas star target of racist messages after loss; Self issues statement</p>
+          </div>
+        </div>
+        <div class="headline-item">
+          <div class="headline-avatar" id="nbaAvatar" style="border-radius:10px;"></div>
+          <div class="headline-content">
+            <p class="heading-100" style="color: var(--text-link-primary);">Curry dunks for first time in six years, but Warriors miss Jimmy Butler in loss</p>
+          </div>
+        </div>
+        <div class="headline-item">
+          <div class="headline-avatar" id="nbaAvatar2" style="border-radius:10px;"></div>
+          <div class="headline-content">
+            <p class="heading-100" style="color: var(--text-link-primary);">LIVE: Latest news, rumors in hours before NBA free agency begins</p>
+            <div class="headline-updating">
+              <div class="pulse-dot"></div>
+              <span class="detail-90-bold" style="color: var(--text-alert);">Updating now</span>
+            </div>
+          </div>
+        </div>
+        <div class="headline-item">
+          <div class="headline-avatar" id="nflAvatar2" style="border-radius:10px;"></div>
+          <div class="headline-content">
+            <p class="heading-100" style="color: var(--text-link-primary);">Cowboys officially place franchise tag on Pickens: What's next for star WR?</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     LIVE & UPCOMING
+     ═══════════════════════════════════════════════════════════════════════ -->
+
+<section class="section">
+  <div class="page-wrap">
+    <div class="section-header">
+      <h2 class="heading-150">Live &amp; upcoming</h2>
+    </div>
+    <div class="live-cards" id="liveCards"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     TODAY'S BEST BETS
+     ═══════════════════════════════════════════════════════════════════════ -->
+
+<section class="section">
+  <div class="page-wrap">
+    <div class="section-header">
+      <h2 class="heading-150">Today's best bets</h2>
+      <div class="section-arrows">
+        <button class="arrow-btn" aria-label="Previous">‹</button>
+        <button class="arrow-btn" aria-label="Next">›</button>
+      </div>
+    </div>
+    <div class="bets-carousel" id="betsCarousel"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     MORE HEADLINES
+     ═══════════════════════════════════════════════════════════════════════ -->
+
+<section class="section">
+  <div class="page-wrap">
+    <div class="section-header">
+      <h2 class="heading-150">More headlines</h2>
+    </div>
+    <div class="more-section">
+      <div class="article-cards" id="moreArticles"></div>
+      <div class="headlines-grid" id="moreHeadlines"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     NBA SECTION
+     ═══════════════════════════════════════════════════════════════════════ -->
+
+<section class="section">
+  <div class="page-wrap">
+    <div class="section-header">
+      <h2 class="heading-150">NBA</h2>
+    </div>
+    <div class="nba-section">
+      <div class="nba-articles" id="nbaArticles"></div>
+      <div class="nba-headlines" id="nbaHeadlines"></div>
+      <div class="nba-standings" id="nbaStandings"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════════════════════════ -->
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logos">
+      <span class="heading-100">CBS SPORTS</span>
+      <span class="detail-75" style="color: var(--text-secondary);">CBS SPORTS GOLAZO NETWORK</span>
+      <span class="detail-75" style="color: var(--text-secondary);">CBS SPORTS HQ</span>
+      <span class="detail-75" style="color: var(--text-secondary);">247SPORTS</span>
+      <span class="detail-75" style="color: var(--text-secondary);">SportsLine</span>
+      <span class="detail-75" style="color: var(--text-secondary);">Paramount+</span>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <span class="heading-100">More</span>
+        <div class="footer-col-links">
+          <a class="body-100" style="color:var(--text-primary);">Pick 'em Games</a>
+          <a class="body-100" style="color:var(--text-primary);">Fantasy Sports</a>
+          <a class="body-100" style="color:var(--text-primary);">Free Sports TV</a>
+          <a class="body-100" style="color:var(--text-primary);">Betting Analysis</a>
+          <a class="body-100" style="color:var(--text-primary);">March Madness</a>
+          <a class="body-100" style="color:var(--text-primary);">Mobile Apps</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <span class="heading-100">Company</span>
+        <div class="footer-col-links">
+          <a class="body-100" style="color:var(--text-primary);">About Us</a>
+          <a class="body-100" style="color:var(--text-primary);">Careers</a>
+          <a class="body-100" style="color:var(--text-primary);">Paramount+</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <span class="heading-100">Regulation</span>
+        <div class="footer-col-links">
+          <a class="body-100" style="color:var(--text-primary);">Terms of Use</a>
+          <a class="body-100" style="color:var(--text-primary);">Privacy Policy</a>
+          <a class="body-100" style="color:var(--text-primary);">Your Privacy Choices</a>
+          <a class="body-100" style="color:var(--text-primary);">Closed Captioning</a>
+          <a class="body-100" style="color:var(--text-primary);">California Notice</a>
+          <a class="body-100" style="color:var(--text-primary);">Cookies Settings</a>
+          <a class="body-100" style="color:var(--text-primary);">Ad Choices</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <span class="heading-100">Social</span>
+        <div class="footer-col-links">
+          <a class="body-100" style="color:var(--text-primary);">YouTube</a>
+          <a class="body-100" style="color:var(--text-primary);">TikTok</a>
+          <a class="body-100" style="color:var(--text-primary);">Instagram</a>
+          <a class="body-100" style="color:var(--text-primary);">Facebook</a>
+          <a class="body-100" style="color:var(--text-primary);">X</a>
+          <a class="body-100" style="color:var(--text-primary);">Threads</a>
+          <a class="body-100" style="color:var(--text-primary);">Flipboard</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <span class="heading-100">Account</span>
+        <div class="footer-col-links">
+          <a class="body-100" style="color:var(--text-primary);">Manage My Account</a>
+          <a class="body-100" style="color:var(--text-primary);">Newsletters</a>
+          <a class="body-100" style="color:var(--text-primary);">My Teams</a>
+          <a class="body-100" style="color:var(--text-primary);">Wallet</a>
+          <a class="body-100" style="color:var(--text-primary);">Forgot Password</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <span class="heading-100">Contact Us</span>
+        <div class="footer-col-links">
+          <a class="body-100" style="color:var(--text-primary);">Help</a>
+          <a class="body-100" style="color:var(--text-primary);">Customer Care</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copyright">
+      <p class="detail-60-bold" style="color: var(--text-tertiary);">© 2004–2026 CBS INTERACTIVE. ALL RIGHTS RESERVED.</p>
+      <p class="detail-60" style="color: var(--text-tertiary);">CBS Sports is a registered trademark of CBS Broadcasting Inc. Commissioner.com is a registered trademark of CBS Interactive Inc.</p>
+      <p class="detail-60" style="color: var(--text-tertiary);">The content on this site is for entertainment purposes only and CBS Sports makes no representation or warranty as to the accuracy of the information given or the outcome of any game or event.</p>
+      <p class="detail-60" style="color: var(--text-tertiary);">Images by Getty Images and Imagn.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     RUNTIME: ESPN API data fetching
+     ═══════════════════════════════════════════════════════════════════════ -->
+
+<script>
+  const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';
+
+  function hexLuminance(hex) {
+    const r = parseInt(hex.substring(0, 2), 16) / 255;
+    const g = parseInt(hex.substring(2, 4), 16) / 255;
+    const b = parseInt(hex.substring(4, 6), 16) / 255;
+    const toLinear = (c) => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+  }
+
+  function contrastWithWhite(lum) {
+    return (1.05) / (lum + 0.05);
+  }
+
+  async function fetchJSON(url) {
+    try {
+      const res = await fetch(url);
+      return await res.json();
+    } catch { return null; }
+  }
+
+  function generateArticleImg(width, height) {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    const hue = Math.floor(Math.random() * 360);
+    const grad = ctx.createLinearGradient(0, 0, width, height);
+    grad.addColorStop(0, `hsl(${hue}, 40%, 35%)`);
+    grad.addColorStop(1, `hsl(${(hue + 60) % 360}, 40%, 25%)`);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+    return canvas.toDataURL();
+  }
+
+  /* ── Scoreboard ──────────────────────────────────────────────────── */
+
+  async function loadScoreboard() {
+    const container = document.getElementById('saagScoreboard');
+    const leagues = [
+      { sport: 'baseball/mlb', name: 'MLB', abbr: 'MLB' },
+    ];
+
+    for (const league of leagues) {
+      const data = await fetchJSON(`${ESPN_BASE}/${league.sport}/scoreboard`);
+      if (!data || !data.events) continue;
+
+      const pill = document.createElement('div');
+      pill.className = 'saag-league-pill';
+      pill.innerHTML = `<span class="detail-90-bold">${league.abbr}</span><span class="detail-60">▼</span>`;
+      container.appendChild(pill);
+
+      data.events.slice(0, 8).forEach(event => {
+        const comp = event.competitions?.[0];
+        if (!comp) return;
+
+        const away = comp.competitors?.find(c => c.homeAway === 'away');
+        const home = comp.competitors?.find(c => c.homeAway === 'home');
+        if (!away || !home) return;
+
+        const status = comp.status?.type?.shortDetail || 'TBD';
+        const isLive = comp.status?.type?.state === 'in';
+        const awayScore = parseInt(away.score) || 0;
+        const homeScore = parseInt(home.score) || 0;
+
+        const gameEl = document.createElement('div');
+        gameEl.className = 'saag-game';
+        gameEl.innerHTML = `
+          <div class="saag-status ${isLive ? 'live' : ''} detail-75">${status}</div>
+          <div class="saag-teams">
+            <div class="saag-team">
+              <img src="${away.team?.logo || ''}" alt="${away.team?.abbreviation || ''}" onerror="this.style.display='none'">
+              <span class="detail-90">${away.team?.abbreviation || '?'}</span>
+              <span class="saag-team-score ${awayScore > homeScore ? 'winner' : ''} detail-90-bold">${away.score || '-'}</span>
+            </div>
+            <div class="saag-team">
+              <img src="${home.team?.logo || ''}" alt="${home.team?.abbreviation || ''}" onerror="this.style.display='none'">
+              <span class="detail-90">${home.team?.abbreviation || '?'}</span>
+              <span class="saag-team-score ${homeScore > awayScore ? 'winner' : ''} detail-90-bold">${home.score || '-'}</span>
+            </div>
+          </div>
+        `;
+        container.appendChild(gameEl);
+      });
+    }
+  }
+
+  /* ── Live & Upcoming Cards ───────────────────────────────────────── */
+
+  async function loadLiveGames() {
+    const container = document.getElementById('liveCards');
+    const leaguesToFetch = [
+      { sport: 'football/nfl', name: 'NFL' },
+      { sport: 'basketball/nba', name: 'NBA' },
+      { sport: 'basketball/mens-college-basketball', name: 'NCAAB' },
+    ];
+
+    let allGames = [];
+    for (const league of leaguesToFetch) {
+      const data = await fetchJSON(`${ESPN_BASE}/${league.sport}/scoreboard`);
+      if (!data || !data.events) continue;
+      data.events.forEach(e => allGames.push({ ...e, leagueName: league.name }));
+    }
+
+    allGames.slice(0, 4).forEach(event => {
+      const comp = event.competitions?.[0];
+      if (!comp) return;
+
+      const away = comp.competitors?.find(c => c.homeAway === 'away');
+      const home = comp.competitors?.find(c => c.homeAway === 'home');
+      if (!away || !home) return;
+
+      const status = comp.status?.type;
+      const isLive = status?.state === 'in';
+      const period = status?.shortDetail || '';
+      const channel = comp.broadcasts?.[0]?.names?.[0] || '';
+
+      const awayColor = away.team?.color || '333333';
+      const homeColor = home.team?.color || '333333';
+
+      const card = document.createElement('div');
+      card.className = 'game-card';
+      card.innerHTML = `
+        <div class="game-card-thumb">
+          <img src="${generateArticleImg(308, 162)}" alt="">
+          <div class="game-card-color-divider" style="background: linear-gradient(to right, #${awayColor} 50%, #${homeColor} 50%);"></div>
+          ${isLive ? '<div class="live-flag detail-90-bold">LIVE</div>' : ''}
+        </div>
+        <div class="game-card-scores">
+          <img src="${away.team?.logo || ''}" alt="${away.team?.abbreviation || ''}" style="width:48px;height:48px;" onerror="this.style.display='none'">
+          <span class="game-score display-500">${away.score || '0'}</span>
+          <div class="game-detail">
+            <div class="heading-100">${period.split(' - ')[0] || ''}</div>
+            <div class="detail-90" style="color:var(--text-secondary);">${period.split(' - ')[1] || ''}</div>
+          </div>
+          <span class="game-score display-500">${home.score || '0'}</span>
+          <img src="${home.team?.logo || ''}" alt="${home.team?.abbreviation || ''}" style="width:48px;height:48px;" onerror="this.style.display='none'">
+        </div>
+        <div class="game-card-footer">
+          <div class="heading-100 game-matchup">${away.team?.shortDisplayName || '?'} vs ${home.team?.shortDisplayName || '?'}</div>
+          <div class="detail-90" style="color:var(--text-secondary);">${channel}</div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  /* ── Best Bets ───────────────────────────────────────────────────── */
+
+  async function loadBestBets() {
+    const container = document.getElementById('betsCarousel');
+    const data = await fetchJSON(`${ESPN_BASE}/football/nfl/teams`);
+    const teams = data?.sports?.[0]?.leagues?.[0]?.teams?.slice(0, 5) || [];
+
+    teams.forEach(({ team }) => {
+      const card = document.createElement('div');
+      card.className = 'bet-card';
+      card.innerHTML = `
+        <div class="bet-card-header detail-90">DAL @ LAR · 7:00 pm</div>
+        <div class="bet-card-body">
+          <img src="${team.logo}" alt="${team.abbreviation}" style="border-radius:var(--border-radius-full);" onerror="this.style.display='none'">
+          <div class="bet-card-line">
+            <div class="heading-100">C. Encarnacion-Strand</div>
+            <div class="heading-125">Under 225.5 <span class="detail-90" style="color:var(--text-secondary);">-130</span></div>
+            <div class="detail-90" style="color:var(--text-secondary);">Passing Yards</div>
+          </div>
+        </div>
+        <div class="bet-rating-row">
+          <span class="stars detail-90">★★★★★</span>
+          <span class="projection-pill detail-90-bold">PROJ: LAR +3.1</span>
+        </div>
+        <div class="bet-card-footer">
+          <button class="bet-btn action-90">📊 Analysis</button>
+          <button class="bet-btn action-90">+ Bet Pick</button>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  /* ── More Headlines ──────────────────────────────────────────────── */
+
+  function loadMoreHeadlines() {
+    const articles = [
+      { title: 'Carlo Ancelotti reveals Man City player Real Madrid targeted in win', body: "Let's overreact to the Dodgers, Soto's Mets, the Orioles, the pathetic Angels and more after one game", league: 'NFL' },
+      { title: 'Vinicius Junior surpasses Neymar in Champions League history books', body: 'The 24-year-old delivered a MOTM performance against City at the Etihad', league: 'Champions League' },
+      { title: 'Sick of the transfer portal? Root for Michigan State, Purdue', body: 'How Michigan State and Purdue have bucked the transfer trends and stayed the course under legendary coaches', league: 'College Basketball' },
+    ];
+
+    const container = document.getElementById('moreArticles');
+    articles.forEach(a => {
+      const card = document.createElement('div');
+      card.className = 'article-card';
+      card.innerHTML = `
+        <div class="article-card-img">
+          <img src="${generateArticleImg(306, 172)}" alt="">
+        </div>
+        <div class="article-card-text">
+          <h3 class="heading-125">${a.title}</h3>
+          <p class="body-100" style="color:var(--text-secondary);">${a.body}</p>
+          <div class="article-card-meta">
+            <span class="detail-90" style="color:var(--text-secondary);">🏈 ${a.league}</span>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    const headlines = [
+      { title: 'Ex-Vols coach sues NCAA over firing, claims $100M in lost wages', league: 'College Football' },
+      { title: 'Penn hires McCaffery as former Iowa coach returns to alma mater', league: 'College Basketball' },
+      { title: 'Kent State places coach Kenni Burns on administrative leave', league: 'College Football' },
+      { title: "Myles Garrett: 'Any team that's going to go far needs a quarterback'", league: 'NFL Draft' },
+      { title: "Maryland coach evades Villanova rumors: 'I don't know what I'm doing'", league: 'College Basketball' },
+      { title: 'World Series best bets: Weighing favorites and dark horses', league: 'MLB' },
+      { title: "Myles Garrett: 'Any team that's going to go far needs a quarterback'", league: 'NFL' },
+      { title: 'Stanford staff stunned as Luck goes into decision mode', league: 'College Football' },
+      { title: 'Former MLB pitcher sentenced to life in prison for 2021 shooting', league: 'MLB' },
+      { title: 'Michigan goes from worst to first with help from unlikely sources', league: 'College Basketball' },
+    ];
+
+    const grid = document.getElementById('moreHeadlines');
+    headlines.forEach(h => {
+      const item = document.createElement('div');
+      item.className = 'headlines-item';
+      item.innerHTML = `
+        <div class="headlines-item-thumb">
+          <img src="${generateArticleImg(56, 56)}" alt="">
+        </div>
+        <div class="headlines-item-text">
+          <p class="heading-100" style="color:var(--text-link-primary);">${h.title}</p>
+          <div class="headlines-item-meta">
+            <span class="detail-75" style="color:var(--text-secondary);">🏈 ${h.league}</span>
+          </div>
+        </div>
+      `;
+      grid.appendChild(item);
+    });
+  }
+
+  /* ── NBA Section ─────────────────────────────────────────────────── */
+
+  function loadNBAArticles() {
+    const articles = [
+      { title: 'Why Bucks have more work to do after Turner signing', body: 'Indiana still has more to offer than just a stunning free agency signing this week.' },
+      { title: 'Lillard landing spots: Five teams that make most sense', body: 'A long-avoided move to the Heat? A Blazers reunion? Teaming up with Nikola Jokic?' },
+      { title: 'Winners and losers of Myles Turner signing with Bucks', body: 'Giannis and the Bucks gave up the biggest surplus of free agency.' },
+      { title: 'Grizzlies stare down Jackson Jr. has broken record', body: 'Jackson is coming off a career year and just signed a four-year deal with Memphis.' },
+      { title: 'NBA adjusts Popovich\'s career record after discovery', body: 'The greatest figure in modern NBA history got a pleasant surprise.' },
+    ];
+
+    const container = document.getElementById('nbaArticles');
+    articles.forEach(a => {
+      const card = document.createElement('div');
+      card.className = 'article-card';
+      card.innerHTML = `
+        <div class="article-card-img"><img src="${generateArticleImg(306, 172)}" alt=""></div>
+        <div class="article-card-text">
+          <h3 class="heading-125">${a.title}</h3>
+          <p class="body-100" style="color:var(--text-secondary);">${a.body}</p>
+          <div class="article-card-meta">
+            <span class="detail-90" style="color:var(--text-secondary);">🏀 NBA</span>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function loadNBAHeadlines() {
+    const headlines = [
+      "Report: Knicks, coach Tom Thibodeau finalizing extension",
+      "NBA free agency tracker: Best signings, trades and deals",
+      "Davis: 'Nuggets made right choice releasing Carter'",
+      "Prince: Nuggets won't slow down",
+      "LeBron trade? Ranking top 10 landing spots",
+      "How the Nuggets released and brought back Isaac Okoro",
+      "Report: Beasley under federal investigation for College Football",
+      "Report: Pacers to sign Drew Eubanks",
+    ];
+
+    const container = document.getElementById('nbaHeadlines');
+    headlines.forEach(h => {
+      const item = document.createElement('div');
+      item.className = 'headlines-item';
+      item.innerHTML = `
+        <div class="headlines-item-thumb"><img src="${generateArticleImg(56, 56)}" alt=""></div>
+        <div class="headlines-item-text">
+          <p class="heading-100" style="color:var(--text-link-primary);">${h}</p>
+        </div>
+      `;
+      container.appendChild(item);
+    });
+  }
+
+  async function loadNBAStandings() {
+    const container = document.getElementById('nbaStandings');
+    const data = await fetchJSON(`${ESPN_BASE}/basketball/nba/standings`);
+    if (!data?.children) return;
+
+    data.children.forEach(conference => {
+      const confName = conference.name || 'Conference';
+      const teams = conference.standings?.entries?.slice(0, 5) || [];
+
+      const block = document.createElement('div');
+      block.className = 'standings-block';
+
+      let rows = '';
+      teams.forEach((entry, idx) => {
+        const team = entry.team;
+        const wins = entry.stats?.find(s => s.name === 'wins')?.value ?? '-';
+        const losses = entry.stats?.find(s => s.name === 'losses')?.value ?? '-';
+        const pct = entry.stats?.find(s => s.name === 'winPercent')?.displayValue ?? '-';
+        rows += `
+          <tr>
+            <td>
+              <div class="team-cell">
+                <span class="detail-75" style="color:var(--text-tertiary);">${idx + 1}</span>
+                <img src="${team?.logos?.[0]?.href || ''}" alt="" onerror="this.style.display='none'">
+                <span class="table-90-bold">${team?.abbreviation || '?'}</span>
+              </div>
+            </td>
+            <td class="table-90-normal-standard-none">${wins}</td>
+            <td class="table-90-normal-standard-none">${losses}</td>
+            <td class="table-90-normal-standard-none">${pct}</td>
+          </tr>
+        `;
+      });
+
+      block.innerHTML = `
+        <div class="standings-title">
+          <span class="heading-150">${confName.replace(' Conference', '')}</span>
+        </div>
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th class="table-90-normal-standard-none-upper">Team</th>
+              <th class="table-90-normal-standard-none-upper">W</th>
+              <th class="table-90-normal-standard-none-upper">L</th>
+              <th class="table-90-normal-standard-none-upper">PCT</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="standings-link action-90">See full ${confName.toLowerCase()} standings →</div>
+      `;
+      container.appendChild(block);
+    });
+  }
+
+  /* ── Hero article image ──────────────────────────────────────────── */
+
+  function loadHeroImage() {
+    const heroImgEl = document.getElementById('heroImg');
+    const img = document.createElement('img');
+    img.src = generateArticleImg(639, 361);
+    img.alt = 'LeBron James';
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+    heroImgEl.replaceWith(img);
+  }
+
+  /* ── League logos for sidebar avatars ─────────────────────────────── */
+
+  async function loadLeagueLogos() {
+    const nfl = await fetchJSON(`${ESPN_BASE}/football/nfl/teams`);
+    const nba = await fetchJSON(`${ESPN_BASE}/basketball/nba/teams`);
+
+    const nflLogo = nfl?.sports?.[0]?.leagues?.[0]?.logos?.[0]?.href || '';
+    const nbaLogo = nba?.sports?.[0]?.leagues?.[0]?.logos?.[0]?.href || '';
+
+    const nflColor = `#${nfl?.sports?.[0]?.leagues?.[0]?.teams?.[0]?.team?.color || '003369'}`;
+    const nbaColor = `#${nba?.sports?.[0]?.leagues?.[0]?.teams?.[0]?.team?.color || '1d428a'}`;
+    const ncaaColor = nbaColor;
+
+    document.querySelectorAll('.golf-avatar').forEach(el => {
+      el.style.background = '#285f61';
+    });
+
+    const setAvatar = (id, color, logo) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.background = color;
+      el.style.display = 'flex';
+      el.style.alignItems = 'center';
+      el.style.justifyContent = 'center';
+      el.style.width = '32px';
+      el.style.height = '32px';
+      if (logo) {
+        const img = document.createElement('img');
+        img.src = logo;
+        img.alt = '';
+        img.style.cssText = 'width:24px;height:24px;';
+        img.onerror = () => { img.style.display = 'none'; };
+        el.appendChild(img);
+      }
+    };
+
+    setAvatar('nflAvatar', nflColor, nflLogo);
+    setAvatar('nflAvatar2', nflColor, nflLogo);
+    setAvatar('ncaaAvatar', ncaaColor, '');
+    setAvatar('nbaAvatar', nbaColor, nbaLogo);
+    setAvatar('nbaAvatar2', nbaColor, nbaLogo);
+
+    const heroLeagueLogo = document.getElementById('heroLeagueLogo');
+    if (heroLeagueLogo && nbaLogo) heroLeagueLogo.src = nbaLogo;
+  }
+
+  /* ── Init ────────────────────────────────────────────────────────── */
+
+  async function init() {
+    loadHeroImage();
+    loadMoreHeadlines();
+    loadNBAArticles();
+    loadNBAHeadlines();
+
+    await Promise.all([
+      loadScoreboard(),
+      loadLiveGames(),
+      loadBestBets(),
+      loadNBAStandings(),
+      loadLeagueLogos(),
+    ]);
+  }
+
+  init();
+</script>
+
+</body>
+</html>

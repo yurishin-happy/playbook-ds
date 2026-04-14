@@ -1,0 +1,179 @@
+:root {
+
+  /* ─── Font Size ────────────────────────────────────────────────────────── */
+
+  --font-size-60:   10px;
+  --font-size-75:   12px;
+  --font-size-90:   14px;
+  --font-size-100:  16px;
+  --font-size-110:  18px;
+  --font-size-125:  20px;
+  --font-size-150:  24px;
+  --font-size-175:  28px;
+  --font-size-200:  32px;
+  --font-size-250:  40px;
+  --font-size-300:  48px;
+  --font-size-400:  64px;
+  --font-size-500:  80px;
+
+
+  /* ─── Font Weight ──────────────────────────────────────────────────────── */
+
+  --font-weight-normal:  450;
+  --font-weight-medium:  500;
+  --font-weight-bold:    700;
+
+
+  /* ─── Line Height — None (tight / 1:1 with font size) ─────────────────── */
+
+  --line-height-none-60:   var(--font-size-60);
+  --line-height-none-75:   var(--font-size-75);
+  --line-height-none-90:   var(--font-size-90);
+  --line-height-none-100:  var(--font-size-100);
+  --line-height-none-110:  var(--font-size-110);
+  --line-height-none-125:  var(--font-size-125);
+  --line-height-none-150:  var(--font-size-150);
+  --line-height-none-175:  var(--font-size-175);
+  --line-height-none-200:  var(--font-size-200);
+  --line-height-none-250:  var(--font-size-250);
+  --line-height-none-300:  var(--font-size-300);
+  --line-height-none-400:  var(--font-size-400);
+  --line-height-none-500:  var(--font-size-500);
+
+
+  /* ─── Line Height — Compact ────────────────────────────────────────────── */
+
+  --line-height-compact-60:   12px;
+  --line-height-compact-75:   16px;
+  --line-height-compact-90:   16px;
+  --line-height-compact-100:  20px;
+  --line-height-compact-110:  20px;
+  --line-height-compact-125:  24px;
+  --line-height-compact-150:  28px;
+  --line-height-compact-175:  32px;
+  --line-height-compact-200:  36px;
+  --line-height-compact-250:  48px;
+  --line-height-compact-300:  56px;
+  --line-height-compact-400:  72px;
+  --line-height-compact-500:  90px;
+
+
+  /* ─── Line Height — Standard ───────────────────────────────────────────── */
+
+  --line-height-standard-60:   12px;
+  --line-height-standard-75:   16px;
+  --line-height-standard-90:   20px;
+  --line-height-standard-100:  20px;
+  --line-height-standard-110:  24px;
+  --line-height-standard-125:  28px;
+  --line-height-standard-150:  32px;
+  --line-height-standard-175:  36px;
+  --line-height-standard-200:  40px;
+  --line-height-standard-250:  48px;
+  --line-height-standard-300:  60px;
+  --line-height-standard-400:  80px;
+  --line-height-standard-500:  104px;
+
+
+  /* ─── Line Height — Comfy ──────────────────────────────────────────────── */
+
+  --line-height-comfy-60:   16px;
+  --line-height-comfy-75:   16px;
+  --line-height-comfy-90:   20px;
+  --line-height-comfy-100:  24px;
+  --line-height-comfy-110:  28px;
+  --line-height-comfy-125:  28px;
+  --line-height-comfy-150:  32px;
+  --line-height-comfy-175:  40px;
+  --line-height-comfy-200:  48px;
+  --line-height-comfy-250:  56px;
+  --line-height-comfy-300:  72px;
+  --line-height-comfy-400:  88px;
+  --line-height-comfy-500:  112px;
+
+
+  /* ─── Line Height — Reading ────────────────────────────────────────────── */
+
+  --line-height-reading-60:   16px;
+  --line-height-reading-75:   20px;
+  --line-height-reading-90:   24px;
+  --line-height-reading-100:  28px;
+  --line-height-reading-110:  32px;
+  --line-height-reading-125:  32px;
+  --line-height-reading-150:  40px;
+  --line-height-reading-175:  44px;
+  --line-height-reading-200:  56px;
+  --line-height-reading-250:  64px;
+  --line-height-reading-300:  80px;
+  --line-height-reading-400:  104px;
+  --line-height-reading-500:  128px;
+
+
+  /* ─── Letter Spacing — None ────────────────────────────────────────────── */
+
+  --letter-spacing-none-60:   0px;
+  --letter-spacing-none-75:   0px;
+  --letter-spacing-none-90:   0px;
+  --letter-spacing-none-100:  0px;
+  --letter-spacing-none-110:  0px;
+  --letter-spacing-none-125:  0px;
+  --letter-spacing-none-150:  0px;
+  --letter-spacing-none-175:  0px;
+  --letter-spacing-none-200:  0px;
+  --letter-spacing-none-250:  0px;
+  --letter-spacing-none-300:  0px;
+  --letter-spacing-none-400:  0px;
+  --letter-spacing-none-500:  0px;
+
+
+  /* ─── Letter Spacing — Tight ───────────────────────────────────────────── */
+
+  --letter-spacing-tight-60:   -0.10px;
+  --letter-spacing-tight-75:   -0.12px;
+  --letter-spacing-tight-90:   -0.14px;
+  --letter-spacing-tight-100:  -0.16px;
+  --letter-spacing-tight-110:  -0.18px;
+  --letter-spacing-tight-125:  -0.20px;
+  --letter-spacing-tight-150:  -0.24px;
+  --letter-spacing-tight-175:  -0.28px;
+  --letter-spacing-tight-200:  -0.32px;
+  --letter-spacing-tight-250:  -0.40px;
+  --letter-spacing-tight-300:  -0.48px;
+  --letter-spacing-tight-400:  -0.64px;
+  --letter-spacing-tight-500:  -0.80px;
+
+
+  /* ─── Letter Spacing — xTight ──────────────────────────────────────────── */
+
+  --letter-spacing-xtight-60:   -0.20px;
+  --letter-spacing-xtight-75:   -0.24px;
+  --letter-spacing-xtight-90:   -0.28px;
+  --letter-spacing-xtight-100:  -0.32px;
+  --letter-spacing-xtight-110:  -0.36px;
+  --letter-spacing-xtight-125:  -0.40px;
+  --letter-spacing-xtight-150:  -0.48px;
+  --letter-spacing-xtight-175:  -0.56px;
+  --letter-spacing-xtight-200:  -0.64px;
+  --letter-spacing-xtight-250:  -0.80px;
+  --letter-spacing-xtight-300:  -0.96px;
+  --letter-spacing-xtight-400:  -1.28px;
+  --letter-spacing-xtight-500:  -1.60px;
+
+
+  /* ─── Letter Spacing — xxTight ─────────────────────────────────────────── */
+
+  --letter-spacing-xxtight-60:   -0.30px;
+  --letter-spacing-xxtight-75:   -0.36px;
+  --letter-spacing-xxtight-90:   -0.42px;
+  --letter-spacing-xxtight-100:  -0.48px;
+  --letter-spacing-xxtight-110:  -0.54px;
+  --letter-spacing-xxtight-125:  -0.60px;
+  --letter-spacing-xxtight-150:  -0.72px;
+  --letter-spacing-xxtight-175:  -0.84px;
+  --letter-spacing-xxtight-200:  -0.96px;
+  --letter-spacing-xxtight-250:  -1.20px;
+  --letter-spacing-xxtight-300:  -1.44px;
+  --letter-spacing-xxtight-400:  -1.92px;
+  --letter-spacing-xxtight-500:  -2.40px;
+
+}

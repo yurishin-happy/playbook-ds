@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Playbook UI — Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Source Sans 3", system-ui, sans-serif; background: #f7f4eb; color: #1c1c1c; min-height: 100vh; }
+    .brand-bar { background: linear-gradient(90deg, #051c2c, #0d3d5c); color: #fff; padding: 0.65rem 1.25rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; }
+    .hero { background: linear-gradient(160deg, #0f2338 0%, #1a3d5c 42%, #2d5a7a 100%); color: #f7f4eb; padding: clamp(2.25rem, 7vw, 4.5rem) clamp(1.5rem, 5vw, 3rem) clamp(3rem, 8vw, 5rem); text-align: center; }
+    .eyebrow { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.38em; text-transform: uppercase; color: #e8d48b; margin-bottom: 1rem; }
+    h1 { font-family: "Libre Baskerville", Georgia, serif; font-size: clamp(2rem, 6.5vw, 3.5rem); font-weight: 400; line-height: 1.12; margin-bottom: 0.85rem; }
+    .subtitle { font-size: clamp(1rem, 2.4vw, 1.2rem); opacity: 0.9; max-width: 32ch; margin: 0 auto; }
+    main { max-width: 56rem; margin: 0 auto; padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 5vw, 2rem); }
+    h2 { font-family: "Libre Baskerville", Georgia, serif; font-size: 1.4rem; color: #1a3d5c; margin: 2rem 0 1rem; }
+    .cards { display: grid; gap: 1rem; margin-bottom: 2rem; }
+    @media (min-width: 560px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+    .card { background: #fff; border: 1px solid rgba(26,61,92,0.12); border-radius: 8px; padding: 1.25rem 1.35rem; box-shadow: 0 2px 12px rgba(15,35,56,0.06); }
+    .card h3 { font-size: 0.95rem; font-weight: 700; color: #1a3d5c; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.9rem; color: rgba(28,28,28,0.75); line-height: 1.45; }
+    .card a { display: inline-block; margin-top: 0.75rem; font-size: 0.85rem; font-weight: 600; color: #1a3d5c; text-decoration: none; }
+    .card a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 2rem 1.5rem 3rem; font-size: 0.82rem; color: rgba(28,28,28,0.5); }
+  </style>
+</head>
+<body>
+  <div class="brand-bar">CBS Sports · Playbook UI</div>
+  <header class="hero">
+    <p class="eyebrow">Design System</p>
+    <h1>Playbook UI</h1>
+    <p class="subtitle">Foundations, tokens, and guidelines for CBS Sports product design.</p>
+  </header>
+  <main>
+    <h2>Foundations</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Color</h3>
+        <p>Semantic color tokens for surfaces, text, status, and elevation across light, dark, and dynamic modes.</p>
+        <a href="guidelines/foundations/color.md">View guidelines →</a>
+      </article>
+      <article class="card">
+        <h3>Typography</h3>
+        <p>Type scale, categories, and usage rules. Always use a class — never set font-size directly.</p>
+        <a href="guidelines/foundations/typography.md">View guidelines →</a>
+      </article>
+      <article class="card">
+        <h3>Spatial</h3>
+        <p>Border radius and border width tokens for consistent shape and stroke across all UI components.</p>
+        <a href="guidelines/foundations/spatial.md">View guidelines →</a>
+      </article>
+    </div>
+    <h2>References</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Token catalog</h3>
+        <p>Full list of all design tokens — color, typography, spatial — with usage notes.</p>
+        <a href="guidelines/foundations/token-list.md">View tokens →</a>
+      </article>
+      <article class="card">
+        <h3>Setup</h3>
+        <p>How to install and import the design system CSS files into your project.</p>
+        <a href="guidelines/setup.md">View setup →</a>
+      </article>
+      <article class="card">
+        <h3>Border radius demo</h3>
+        <p>Wireframe showing correct border radius token usage across CBS Sports UI patterns.</p>
+        <a href="test/border-radius-wireframe.html">View demo →</a>
+      </article>
+    </div>
+  </main>
+  <footer>Playbook UI — CBS Sports Design System</footer>
+</body>
+</html>

@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Gradient · Accessibility</title>
+
+  <link rel="stylesheet" href="../src/color-primitive.css" />
+  <link rel="stylesheet" href="../src/color-semantic-light.css" />
+  <link rel="stylesheet" href="../src/color-semantic-dark.css" />
+  <link rel="stylesheet" href="../src/color-semantic-dynamic.css" />
+  <link rel="stylesheet" href="../src/mode-bridge.css" />
+  <link rel="stylesheet" href="../src/border.css" />
+  <link rel="stylesheet" href="../src/typography-primitive.css" />
+  <link rel="stylesheet" href="../src/typography-web.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--surface-primary);
+      color: var(--text-primary);
+      font-family: "TT Norms Pro", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Mode bar ── */
+    .mode-bar {
+      display: flex;
+      gap: 8px;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--utility-border);
+    }
+
+    .mode-btn {
+      padding: 4px 12px;
+      border-radius: var(--border-radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--utility-border);
+      background: var(--surface-primary);
+      color: var(--text-secondary);
+      transition: background 0.15s;
+    }
+
+    .mode-btn.active {
+      background: var(--utility-ui-element-active);
+      color: var(--text-inverse);
+      border-color: transparent;
+    }
+
+    .page-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .page-header { margin-bottom: 32px; }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .page-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* ── Gradient card ── */
+    .gradient-card {
+      position: relative;
+      border-radius: var(--border-radius-24);
+      overflow: hidden;
+      height: 420px;
+      margin-bottom: 16px;
+      transition: opacity 0.2s ease;
+    }
+
+    .gradient-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .gradient-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: background 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 56px;
+    }
+
+    .team-block {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .team-logo-wrap {
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .team-logo {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 16px rgba(0,0,0,0.35));
+    }
+
+    .team-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .team-color-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.3);
+    }
+
+    .chip-hex {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-family: monospace;
+      letter-spacing: 0.2px;
+    }
+
+    .vs-block {
+      padding: 0 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .vs-label {
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--text-primary);
+      opacity: 0.25;
+      letter-spacing: -3px;
+    }
+
+    /* ── Before/after toggle ── */
+    .toggle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .toggle-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      cursor: pointer;
+    }
+
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: var(--utility-ui-background);
+      border-radius: 11px;
+      transition: background 0.2s;
+      border: 1px solid var(--utility-border);
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .toggle-switch input:checked + .toggle-track {
+      background: var(--utility-ui-element-active);
+      border-color: transparent;
+    }
+
+    .toggle-switch input:checked + .toggle-track::after {
+      transform: translateX(18px);
+      background: white;
+    }
+
+    /* ── Accessibility panel ── */
+    .a11y-panel {
+      background: var(--surface-tertiary);
+      border-radius: var(--border-radius-16);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .a11y-section-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-tertiary);
+      margin-bottom: 16px;
+    }
+
+    /* ── Scrim explainer ── */
+    .scrim-explainer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .scrim-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scrim-swatch {
+      width: 80px;
+      height: 64px;
+      border-radius: var(--border-radius-8);
+      border: 1px solid var(--utility-border);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scrim-swatch-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: white;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+      position: relative;
+      z-index: 1;
+      letter-spacing: -0.3px;
+    }
+
+    .scrim-step-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: center;
+      max-width: 80px;
+      line-height: 1.3;
+    }
+
+    .scrim-step-ratio {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .scrim-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--border-radius-full);
+      text-transform: uppercase;
+    }
+
+    .scrim-badge.pass { background: var(--surface-status-positive); color: var(--text-positive); }
+    .scrim-badge.fail { background: var(--utility-status-alert); color: var(--text-status); }
+
+    .scrim-operator {
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--text-tertiary);
+      padding-bottom: 32px;
+      flex-shrink: 0;
+    }
+
+    /* Checkerboard background to show transparency */
+    .scrim-transparency {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(45deg, #ccc 25%, transparent 25%),
+        linear-gradient(-45deg, #ccc 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ccc 75%),
+        linear-gradient(-45deg, transparent 75%, #ccc 75%);
+      background-size: 8px 8px;
+      background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+    }
+
+    .scrim-black-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .scrim-pct-label {
+      font-size: 18px;
+      font-weight: 900;
+      color: white;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    }
+
+    /* ── Gradient sample points ── */
+    .a11y-divider {
+      border: none;
+      border-top: 1px solid var(--utility-border);
+      margin: 20px 0 18px;
+    }
+
+    .sample-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .sample-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-secondary);
+      border-radius: var(--border-radius-8);
+      padding: 12px 8px;
+    }
+
+    .sample-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--border-radius-8);
+      border: 1px solid var(--utility-border);
+    }
+
+    .sample-ratio {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sample-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: var(--border-radius-full);
+      text-transform: uppercase;
+    }
+
+    .sample-badge.pass { background: var(--surface-status-positive); color: var(--text-positive); }
+    .sample-badge.fail { background: var(--utility-status-alert); color: var(--text-status); }
+
+    .sample-point-label {
+      font-size: 10px;
+      color: var(--text-tertiary);
+      font-weight: 600;
+    }
+
+    .token-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+
+    .token-note code {
+      font-family: monospace;
+      font-size: 11px;
+      background: var(--surface-secondary);
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--text-primary);
+    }
+
+    .token-warn {
+      font-size: 12px;
+      color: var(--text-alert);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* ── Randomize ── */
+    .action-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .randomize-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      border-radius: var(--border-radius-full);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--btn-prime-bg);
+      color: var(--btn-prime-text);
+      border: none;
+      transition: opacity 0.15s;
+    }
+
+    .randomize-btn:hover { opacity: 0.9; }
+    .randomize-btn:active { opacity: 0.75; }
+
+    .sport-select {
+      padding: 0 20px;
+      border-radius: var(--border-radius-full);
+      border: 1px solid var(--utility-border);
+      background: var(--surface-primary);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+
+<div class="mode-bar">
+  <button class="mode-btn active" onclick="setMode('light', this)">Light</button>
+  <button class="mode-btn" onclick="setMode('dark', this)">Dark</button>
+</div>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <h1 class="page-title">Team Gradient · Accessibility</h1>
+    <p class="page-sub">Third-party team colors generate the gradient. <code style="font-size:12px;font-family:monospace;background:var(--surface-tertiary);padding:1px 5px;border-radius:3px">--surface-overlay-solid</code> is applied only to the half of the gradient where the team color fails WCAG AA (4.5:1) for white text.</p>
+  </div>
+
+  <div class="toggle-bar">
+    <span class="toggle-label">Show overlay</span>
+    <label class="toggle-switch">
+      <input type="checkbox" id="overlayToggle" checked onchange="toggleOverlay(this.checked)" />
+      <div class="toggle-track"></div>
+    </label>
+  </div>
+
+  <!-- Gradient card -->
+  <div class="gradient-card" id="gradientCard">
+    <div class="gradient-bg" id="gradientBg"></div>
+    <div class="gradient-overlay" id="gradientOverlay"></div>
+    <div class="card-content" data-mode="dynamic">
+      <div class="team-block" id="team1Block">
+        <div class="team-logo-wrap"><img class="team-logo" id="logo1" src="" alt="" /></div>
+        <div class="team-name" id="name1"></div>
+        <div class="team-color-chip">
+          <div class="chip-dot" id="chip1"></div>
+          <span class="chip-hex" id="hex1"></span>
+        </div>
+      </div>
+      <div class="vs-block">
+        <div class="vs-label">VS</div>
+      </div>
+      <div class="team-block" id="team2Block">
+        <div class="team-logo-wrap"><img class="team-logo" id="logo2" src="" alt="" /></div>
+        <div class="team-name" id="name2"></div>
+        <div class="team-color-chip">
+          <div class="chip-dot" id="chip2"></div>
+          <span class="chip-hex" id="hex2"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessibility panel -->
+  <div class="a11y-panel" id="a11yPanel"></div>
+
+  <!-- Action row -->
+  <div class="action-row">
+    <select class="sport-select" id="sportSelect" onchange="pickSport()"></select>
+    <button class="randomize-btn" onclick="randomize()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 3 21 3 21 8"/>
+        <line x1="4" y1="20" x2="21" y2="3"/>
+        <polyline points="21 16 21 21 16 21"/>
+        <line x1="15" y1="15" x2="21" y2="21"/>
+      </svg>
+      Randomize Teams
+    </button>
+  </div>
+
+</div>
+
+<script>
+  // ── League config ──
+
+  const LEAGUES = [
+    { key: 'football/nfl',                        label: 'NFL' },
+    { key: 'basketball/nba',                       label: 'NBA' },
+    { key: 'baseball/mlb',                         label: 'MLB' },
+    { key: 'hockey/nhl',                           label: 'NHL' },
+    { key: 'basketball/wnba',                      label: 'WNBA' },
+    { key: 'football/college-football',            label: 'NCAA Football' },
+    { key: 'basketball/mens-college-basketball',   label: 'NCAA Men\'s BB' },
+    { key: 'basketball/womens-college-basketball', label: 'NCAA Women\'s BB' },
+    { key: 'soccer/usa.1',                         label: 'MLS' },
+    { key: 'soccer/eng.1',                         label: 'Premier League' },
+    { key: 'soccer/esp.1',                         label: 'La Liga' },
+    { key: 'soccer/ita.1',                         label: 'Serie A' },
+    { key: 'soccer/ger.1',                         label: 'Bundesliga' },
+    { key: 'soccer/uefa.champions',                label: 'Champions League' },
+    { key: 'soccer/mex.1',                         label: 'Liga MX' },
+  ];
+
+  const teamCache = {};
+
+  async function fetchTeams(leagueKey) {
+    if (teamCache[leagueKey]) return teamCache[leagueKey];
+    const res = await fetch(
+      `https://site.api.espn.com/apis/site/v2/sports/${leagueKey}/teams?limit=500`
+    );
+    const { sports } = await res.json();
+    const raw = sports[0].leagues[0].teams;
+    const teams = raw
+      .map(({ team }) => ({
+        name: team.displayName,
+        logo: team.logos?.[0]?.href ?? '',
+        color: team.color ? `#${team.color}` : '#333333',
+      }))
+      .filter(t => t.color !== '#000000' && t.color !== '#ffffff');
+    teamCache[leagueKey] = teams;
+    return teams;
+  }
+
+  // ── WCAG contrast helpers ──
+
+  function hexToRgb(hex) {
+    hex = hex.replace('#', '');
+    if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+    return [
+      parseInt(hex.slice(0, 2), 16),
+      parseInt(hex.slice(2, 4), 16),
+      parseInt(hex.slice(4, 6), 16),
+    ];
+  }
+
+  function linearize(c) {
+    c /= 255;
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  }
+
+  function relativeLuminance(r, g, b) {
+    return 0.2126 * linearize(r) + 0.7152 * linearize(g) + 0.0722 * linearize(b);
+  }
+
+  function hexLuminance(hex) {
+    return relativeLuminance(...hexToRgb(hex));
+  }
+
+  function contrastWithWhite(L) {
+    return (1.05) / (L + 0.05);
+  }
+
+  // Blend two hex colors: t=0 → hex1, t=1 → hex2
+  function blendHex(hex1, hex2, t) {
+    const [r1, g1, b1] = hexToRgb(hex1);
+    const [r2, g2, b2] = hexToRgb(hex2);
+    const r = Math.round(r1 + (r2 - r1) * t);
+    const g = Math.round(g1 + (g2 - g1) * t);
+    const b = Math.round(b1 + (b2 - b1) * t);
+    return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+  }
+
+
+  // ── State ──
+  let currentLeague = 'football/nfl';
+  let t1 = null;
+  let t2 = null;
+  let computedOverlay = 0;
+  let showOverlay = true;
+  let isLoading = false;
+
+  function getSamplePoints(hex1, hex2) {
+    return [
+      { label: 'Left color',  color: hex1 },
+      { label: 'Midpoint',    color: blendHex(hex1, hex2, 0.5) },
+      { label: 'Right color', color: hex2 },
+    ];
+  }
+
+  function render(team1, team2) {
+    t1 = team1;
+    t2 = team2;
+
+    const points = getSamplePoints(t1.color, t2.color);
+
+    // ── Update gradient card ──
+    document.getElementById('gradientBg').style.background =
+      `linear-gradient(to right, ${t1.color}, ${t2.color})`;
+
+    const leftFails  = contrastWithWhite(hexLuminance(t1.color)) < 4.5;
+    const rightFails = contrastWithWhite(hexLuminance(t2.color)) < 4.5;
+
+    computedOverlay = (leftFails || rightFails) ? 1 : 0;
+
+    const overlay = document.getElementById('gradientOverlay');
+    if (!showOverlay || (!leftFails && !rightFails)) {
+      overlay.style.opacity = 0;
+    } else if (leftFails && rightFails) {
+      overlay.style.background = 'var(--surface-overlay-solid)';
+      overlay.style.opacity = 1;
+    } else if (leftFails) {
+      overlay.style.background = 'linear-gradient(to right, var(--surface-overlay-solid) 0%, transparent 100%)';
+      overlay.style.opacity = 1;
+    } else {
+      overlay.style.background = 'linear-gradient(to left, var(--surface-overlay-solid) 0%, transparent 100%)';
+      overlay.style.opacity = 1;
+    }
+
+    document.getElementById('logo1').src = t1.logo;
+    document.getElementById('logo1').alt = t1.name;
+    document.getElementById('name1').textContent = t1.name;
+    document.getElementById('chip1').style.background = t1.color;
+    document.getElementById('hex1').textContent = t1.color.toUpperCase();
+
+    document.getElementById('logo2').src = t2.logo;
+    document.getElementById('logo2').alt = t2.name;
+    document.getElementById('name2').textContent = t2.name;
+    document.getElementById('chip2').style.background = t2.color;
+    document.getElementById('hex2').textContent = t2.color.toUpperCase();
+
+    // ── Build accessibility panel ──
+    const panel = document.getElementById('a11yPanel');
+    const anyFails = leftFails || rightFails;
+    const bothFail = leftFails && rightFails;
+
+    // One side fails → surface-overlay-solid used as gradient color stop (linear-half pattern, 60%)
+    // Both fail      → surface-overlay-solid flat (60%)
+    const TOKEN_OPACITY = 0.60;
+    const overlayToken  = bothFail ? '--surface-overlay-solid' : '--surface-overlay-linear-half';
+    const overlayPct    = '60%';
+    const overlayBg     = 'var(--surface-overlay-solid)';
+
+    const leftRatio = contrastWithWhite(hexLuminance(t1.color));
+    const rightRatio = contrastWithWhite(hexLuminance(t2.color));
+    const leftRatioWithToken  = contrastWithWhite(hexLuminance(t1.color)  * (1 - (leftFails  ? TOKEN_OPACITY : 0)));
+    const rightRatioWithToken = contrastWithWhite(hexLuminance(t2.color) * (1 - (rightFails ? TOKEN_OPACITY : 0)));
+
+    function sideCard(team, rawRatio, adjustedRatio, fails, side) {
+      if (!fails) {
+        return `
+          <div class="scrim-step">
+            <div class="scrim-swatch" style="background:${team.color}">
+              <span class="scrim-swatch-label">Aa</span>
+            </div>
+            <div class="scrim-step-ratio">${rawRatio.toFixed(1)}:1</div>
+            <span class="scrim-badge pass">Passes AA</span>
+            <div class="scrim-step-label">${team.name}<br>No overlay needed</div>
+          </div>
+        `;
+      }
+      return `
+        <div class="scrim-step">
+          <div class="scrim-swatch" style="background:${team.color}">
+            <span class="scrim-swatch-label">Aa</span>
+          </div>
+          <div class="scrim-step-ratio">${rawRatio.toFixed(1)}:1</div>
+          <span class="scrim-badge fail">Fails AA</span>
+          <div class="scrim-step-label">${team.name}<br>${team.color.toUpperCase()}</div>
+        </div>
+
+        <div class="scrim-operator">+</div>
+
+        <div class="scrim-step">
+          <div class="scrim-swatch">
+            <div class="scrim-transparency"></div>
+            <div class="scrim-black-layer" style="background:${overlayBg}"></div>
+            <span class="scrim-pct-label">${overlayPct}</span>
+          </div>
+          <div class="scrim-step-ratio" style="color:var(--text-tertiary)">—</div>
+          <span style="font-size:10px;font-weight:600;color:var(--text-tertiary);">token</span>
+          <div class="scrim-step-label" style="font-family:monospace;font-size:10px">${overlayToken}</div>
+        </div>
+
+        <div class="scrim-operator">=</div>
+
+        <div class="scrim-step">
+          <div class="scrim-swatch" style="background:${team.color}">
+            <div class="scrim-black-layer" style="background:${overlayBg}"></div>
+            <span class="scrim-swatch-label">Aa</span>
+          </div>
+          <div class="scrim-step-ratio">${adjustedRatio.toFixed(1)}:1</div>
+          <span class="scrim-badge ${adjustedRatio >= 4.5 ? 'pass' : 'fail'}">${adjustedRatio >= 4.5 ? 'Passes AA' : 'Still fails'}</span>
+          <div class="scrim-step-label">${side} half<br>with token</div>
+        </div>
+      `;
+    }
+
+    // Sample points — always show with token (black-75) applied
+    const samplePointsHtml = points.map(p => {
+      const rawL = hexLuminance(p.color);
+      const effectiveL = rawL * (1 - (showOverlay ? TOKEN_OPACITY : 0));
+      const ratio = contrastWithWhite(effectiveL);
+      const passes = ratio >= 4.5;
+      return `
+        <div class="sample-item">
+          <div class="sample-dot" style="background:${p.color}"></div>
+          <div class="sample-ratio">${ratio.toFixed(1)}:1</div>
+          <span class="sample-badge ${passes ? 'pass' : 'fail'}">${passes ? 'AA ✓' : 'Fail'}</span>
+          <div class="sample-point-label">${p.label}</div>
+        </div>
+      `;
+    }).join('');
+
+    let scrimSection = '';
+
+    if (!anyFails) {
+      scrimSection = `
+        <div class="a11y-section-title">No overlay needed</div>
+        <div style="font-size:13px; color:var(--text-secondary); line-height:1.6;">
+          Both team colors are dark enough that white text reads clearly without any overlay.
+        </div>
+        <div class="scrim-explainer" style="margin-top:16px">
+          ${sideCard(t1, leftRatio, leftRatioWithToken, false, 'Left')}
+          <div style="width:32px"></div>
+          ${sideCard(t2, rightRatio, rightRatioWithToken, false, 'Right')}
+        </div>
+      `;
+    } else {
+      scrimSection = `
+        <div class="a11y-section-title">
+          Overlay applied — one or both colors fail AA
+        </div>
+        <div class="scrim-explainer" style="flex-wrap:wrap; gap:20px;">
+          ${sideCard(t1, leftRatio, leftRatioWithToken, leftFails, 'Left')}
+          <div style="width:1px; background:var(--utility-border); align-self:stretch; margin:0 4px"></div>
+          ${sideCard(t2, rightRatio, rightRatioWithToken, rightFails, 'Right')}
+        </div>
+      `;
+    }
+
+    panel.innerHTML = `
+      ${scrimSection}
+      <hr class="a11y-divider" />
+      <div class="a11y-section-title">All 3 gradient points · ${showOverlay && anyFails ? 'with overlay on failing sides' : 'raw colors'}</div>
+      <div class="sample-row">${samplePointsHtml}</div>
+    `;
+  }
+
+  function setLoading(loading) {
+    isLoading = loading;
+    const btn = document.querySelector('.randomize-btn');
+    btn.disabled = loading;
+    btn.style.opacity = loading ? '0.5' : '1';
+  }
+
+  async function randomize() {
+    if (isLoading) return;
+    setLoading(true);
+    try {
+      const pool = await fetchTeams(currentLeague);
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      const card = document.getElementById('gradientCard');
+      card.style.opacity = '0';
+      await new Promise(r => setTimeout(r, 180));
+      render(shuffled[0], shuffled[1]);
+      card.style.opacity = '1';
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function toggleOverlay(checked) {
+    showOverlay = checked;
+    if (t1 && t2) render(t1, t2);
+  }
+
+  async function pickSport() {
+    currentLeague = document.getElementById('sportSelect').value;
+    await randomize();
+  }
+
+  function setMode(mode, btn) {
+    document.documentElement.setAttribute('data-mode', mode);
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // ── Init ──
+  (async () => {
+    const select = document.getElementById('sportSelect');
+    LEAGUES.forEach(({ key, label }) => {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = label;
+      select.appendChild(opt);
+    });
+    await randomize();
+  })();
+</script>
+
+</body>
+</html>
